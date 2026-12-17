@@ -1,0 +1,24 @@
+mixin createMenu(menu, active)
+	each value, key in menu
+		if active == key
+			a.active(href= value)= key
+		else
+			a(href= value)= key
+			
+mixin createSection(item)
+	h3= item.header
+	img(src= require("../images/" + item.image))
+	p= item.text
+		a(href="#") &hellip;
+		
+mixin createMenuBuild(menu, active)
+	- i = 0
+	each value, key in menu
+		if i == 1
+			a.active(href= value)= active
+		else
+			if value == active
+				a.active(href= value)= key
+			else
+				a(href= value)= key
+		- i++
